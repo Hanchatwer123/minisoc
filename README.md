@@ -21,6 +21,8 @@ This is my practice of installing, setting up, and installing Wazuh on Ubuntu to
 
 
 # Processes:
+- **ps (ps aux)** - display information about current processes. It shows ProcessIDs, process ownership, CPU usage, memory consumption, and filter processes. ps aux gives more detailed information, like: CPU usage, memory usage, process owner, start time, command name.
+
 
 # System logs:
 SIEM analyses system logs. Wazuh will read and send files to the Ubuntu server.
