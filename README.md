@@ -70,8 +70,10 @@ Must know commands for analytics:
 - **grep** - used to search specific words, phrases, or patterns inside text files. grep [options] pattern [files]
 - **awk and cut** - awk used to scan and process text. It is better than cat or less because it can select lines, print chosen columns, calculate totals, or reshape data. For example, ```awk '{print $1, $3}' file.txt ``` prints the first and third fields from each line.
 
-cut is used to extract specific parts of each line from a file. Must be used with parameters, otherwise error. -b is byte (cut -b 1,2,3 file.txt: extracts first three bytes from the start of each line). -c is specific characters (cut -c 2,3,5 file.txt) will extract 2nd, 3rd, and 5th characters from the start of each line.
-- ** | ** - sends output of one command into another (ls -l | less) will show output of ls -l one page at a time. Can be chained more than 1 time.
+ cut is used to extract specific parts of each line from a file. Must be used with parameters, otherwise error. -b is byte (cut -b 1,2,3
+ file.txt: extracts first three bytes from the start of each line). -c is specific characters (cut -c 2,3,5 file.txt) will extract 2nd, 3rd, and
+ 5th characters from the start of each line.
+- **|** - sends output of one command into another (ls -l | less) will show output of ls -l one page at a time. Can be chained more than 1 time.
 - **find** - shows path of a file or directory based on a name, type, size, date or other conditions. find [path] [options] [expression]
 
     * Path: Where to start searching (e.g., ~/Documents).
