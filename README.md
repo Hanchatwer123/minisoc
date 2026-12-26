@@ -22,7 +22,23 @@ This is my practice of installing, setting up, and installing Wazuh on Ubuntu to
 
 # Processes:
 - **ps (ps aux)** - display information about current processes. It shows ProcessIDs, process ownership, CPU usage, memory consumption, and filter processes. ps aux gives more detailed information, like: CPU usage, memory usage, process owner, start time, command name.
+- **top (or htop, but requires installation)** - monitor CPU usage, memory, and swap usage in real time. Also views and manages processes interactively; sorts, filters, and searches processes;  displays process hierarchy; contrary to top, htop also supports keyboard and mouse interactions.
+- **kill** - typically terminate, but also pause, resume or other actions processes based on ProcessIDs. (kill -9: force quit process; kill -19: pause process; kill -18: resume process)
+- **ss (with parameter -tulpn)** - ss means socket statistics. It shows detailed information about network statistics, like: state, amount of data queued for receiving or sending, ip address and port, protocol type (TCP or UDP). Parameter -tulpn shows listening TCP and UDP sockets with numeric address and port and process information.
 
+
+Launch local python server with
+```
+python3 -m http.server 8000
+```
+then find PID with
+```
+ps aux | grep python
+```
+and then find what port does it utilize with
+```
+ss -tulpn
+```
 
 # System logs:
 SIEM analyses system logs. Wazuh will read and send files to the Ubuntu server.
@@ -39,4 +55,25 @@ tail -f /var/log/auth.log
 In the new terminal window execute sudo and input wrong password. Previous terminal will show logs in live. This is stepping stone to detect and alert suspicious activities in Wazuh.
 
 # Basic Bash commands:
+-  **cd** - change directory. Used to get into file directory.
+-  **ls** - lists all files and directories. **ls -la** shows all hidden files and directories with permissions, owner, size, and modification time.
+-  **pwd** - shows full path of the current working directory. i.e. /home/shital/logs/
+-  **cp** - copies files. It may overwrite files, copy to a new file, and copy to a directory. It can also copy directory to a directory, but needs to be used with parameter -r.
+-  **rm** - deletes file permanently from the directory. It can be also used to delete directory (use -r)
+-  **mkdir** - means make directory. Creates one or several directories.
+-  **cat** - used to read and write to a file. To write use cat > file.
+-  **less** - view contents of a file but one page at a time with scroll. Shortcuts: Space to a next page, b to previous, q to quit. Can be used to search specific contents using /pattern.
 
+
+Must know commands for analytics:
+
+- **grep** - used to search specific words, phrases, or patterns inside text files. grep [options] pattern [files]
+- **awk and cut** - awk used to scan and process text. It is better than cat or less because it can select lines, print chosen columns, calculate totals, or reshape data. For example, ```awk '{print $1, $3}' file.txt ``` prints the first and third fields from each line.
+
+cut is used to extract specific parts of each line from a file. Must be used with parameters, otherwise error. -b is byte (cut -b 1,2,3 file.txt: extracts first three bytes from the start of each line). -c is specific characters (cut -c 2,3,5 file.txt) will extract 2nd, 3rd, and 5th characters from the start of each line.
+- ** | ** - sends output of one command into another (ls -l | less) will show output of ls -l one page at a time. Can be chained more than 1 time.
+- **find** - shows path of a file or directory based on a name, type, size, date or other conditions. find [path] [options] [expression]
+
+    * Path: Where to start searching (e.g., ~/Documents).
+    * Options: Refine your search (e.g., -type for files/directories).
+    * Expression: Criteria like filenames or sizes.
