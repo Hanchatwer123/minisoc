@@ -92,4 +92,5 @@ Must know commands for analytics:
 To check first alert, one can do this:
 ```
 sudo ls /root
-``` this will trigger a sudo attempt. Input wrong password and then press Ctrl + C to cancel. In wazuh dashboard go to Threat Hunting, click Events tab, and failed attempt can be seen there.
+``` 
+this will trigger a sudo attempt. Input wrong password and then press Ctrl + C to cancel. In wazuh dashboard go to Threat Hunting, click Events tab, and failed attempt can be seen there.
