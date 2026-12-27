@@ -97,16 +97,23 @@ this will trigger a sudo attempt. Input wrong password and then press Ctrl + C t
 
 
 # Wazuh Fundamentals:
-1. **SIEM Architecture**
-   *Wazuh Manager - brain (core) of the system. Analyzes data from the agents and compare them with the rules and gives threats levels.
-   *Wazuh Indexer - indexes all of the events and lets user to search them all.
-   *Wazuh Dashboard - web-interface that lets user to analyze events and control agents.
+1. **SIEM Architecture**:
+   
+   * Wazuh Manager - brain (core) of the system. Analyzes data from the agents and compare them with the rules and gives threats levels.
+   * Wazuh Indexer - indexes all of the events and lets user to search them all.
+   * Wazuh Dashboard - web-interface that lets user to analyze events and control agents.
 Data goes like this: Agent -> Wazuh Manager -> Wazuh Indexer -> Wazuh Dashboard.
-2. **Agents**
+
+2. **Agents**:
+   
 Agent is software that is installed on a system to read system logs, look for change in important files, search for vulnerabilities and send them to Wazuh Manager.
-3. **Security Events**
+
+3. **Security Events**:
+   
 It is something that happened in the system and gets recorded. For example, successful or not SSH entry, sudo command, creation of file or directory in /etc, etc.
-4. **Alerts**
+
+4. **Alerts**:
+   
 Alert is a signal that happens when an event gets matched with any of rules. Alerts in Wazuh have levels. They are:
 * 3 - 5: informational (sudo command or user entry)
 * 7 - 10: suspicious activity (edit in system file, multiple failed SSH entries)
