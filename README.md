@@ -79,3 +79,17 @@ Must know commands for analytics:
     * Path: Where to start searching (e.g., ~/Documents).
     * Options: Refine your search (e.g., -type for files/directories).
     * Expression: Criteria like filenames or sizes.
+
+
+
+
+
+
+
+
+## Wazuh 
+
+To check first alert, one can do this:
+```
+sudo ls /root
+``` this will trigger a sudo attempt. Input wrong password and then press Ctrl + C to cancel. In wazuh dashboard go to Threat Hunting, click Events tab, and failed attempt can be seen there.
